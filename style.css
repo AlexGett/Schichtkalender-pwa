@@ -1306,7 +1306,7 @@ body.dark-mode .no-kw-animation .week-numbers-container::before {
 
 /* Halbjahr und Jahr: weniger Rand, verkleinerte Monatskarten */
 body.view-compact {
-    padding: 8px;
+    padding: 30px 8px 8px;
 }
 
 .calendar-container.view-compact {
