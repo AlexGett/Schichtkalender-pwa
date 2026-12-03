@@ -1320,7 +1320,7 @@ body.view-compact {
 
 /* Schichtbuchstabe und Ferien-Punkt in Halbjahr und Jahr kleiner, damit die Tageszahl frei bleibt */
 .view-compact .date-cell .shift-letter {
-    font-size: 0.24em;
+    font-size: 0.31em;
     top: 0;
     left: 1px;
     -webkit-text-size-adjust: none;
