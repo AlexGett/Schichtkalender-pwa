@@ -1261,6 +1261,7 @@ function applyCalendarView() {
     const compact = calendarView !== 'month';
 
     container.classList.toggle('view-compact', compact);
+    container.classList.toggle('view-year', calendarView === 'year');
     document.body.classList.toggle('view-compact', compact);
     document.querySelectorAll('#viewSwitch button').forEach(b => b.classList.toggle('active', b.dataset.view === calendarView));
 
