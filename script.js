@@ -677,6 +677,9 @@ if (todayButton) {
         }
 
         const todayMonth = today.getMonth();
+        if (calendarView === 'h1' || calendarView === 'h2') {
+            setCalendarView(todayMonth < 6 ? 'h1' : 'h2');
+        }
         const monthCards = document.querySelectorAll('.month-card');
         if (monthCards[todayMonth]) {
             monthCards[todayMonth].scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1227,3 +1230,69 @@ function registerServiceWorker() {
         });
     }
 }
+
+
+// --- ANSICHTEN: MONAT / HALBJAHR / JAHR ---
+// Die Monatskarten behalten ihr Aussehen und werden in Halbjahr und Jahr nur verkleinert.
+const CARD_BASE_WIDTH = 367; // entspricht --month-card-width
+let calendarView = localStorage.getItem('calendarView') || 'month';
+
+function applyCalendarView() {
+    const container = document.getElementById('calendarContainer');
+    const grid = document.querySelector('.month-grid');
+    if (!container || !grid) return;
+    const cards = grid.querySelectorAll('.month-card');
+    const compact = calendarView !== 'month';
+
+    container.classList.toggle('view-compact', compact);
+    document.body.classList.toggle('view-compact', compact);
+    document.querySelectorAll('#viewSwitch button').forEach(b => b.classList.toggle('active', b.dataset.view === calendarView));
+
+    if (!compact) {
+        grid.style.gridTemplateColumns = '';
+        grid.style.gap = '';
+        cards.forEach(c => { c.style.zoom = ''; c.style.display = ''; });
+        return;
+    }
+
+    const cols = calendarView === 'year' ? 3 : 2;
+    const gap = calendarView === 'year' ? 6 : 8;
+    const cs = getComputedStyle(container);
+    const avail = container.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const zoom = Math.min(1, ((avail - gap * (cols - 1)) / cols) / CARD_BASE_WIDTH);
+
+    grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+    grid.style.gap = `${gap}px`;
+    cards.forEach((card, i) => {
+        const inHalf = calendarView === 'year' || (calendarView === 'h1' ? i < 6 : i >= 6);
+        card.style.display = inHalf ? '' : 'none';
+        card.style.zoom = zoom;
+    });
+}
+
+function setCalendarView(view) {
+    calendarView = view;
+    localStorage.setItem('calendarView', view);
+    applyCalendarView();
+}
+
+document.getElementById('viewSwitch').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-view]');
+    if (btn) setCalendarView(btn.dataset.view);
+});
+
+// In der Jahresansicht springt ein Tipp auf einen Monat in die Monatsansicht
+document.querySelector('.month-grid').addEventListener('click', (e) => {
+    if (calendarView !== 'year') return;
+    const card = e.target.closest('.month-card');
+    if (!card) return;
+    e.stopPropagation();
+    const index = Array.from(document.querySelectorAll('.month-card')).indexOf(card);
+    setCalendarView('month');
+    document.querySelectorAll('.month-card')[index].scrollIntoView({ block: 'center' });
+}, true);
+
+// Nach jedem Neuaufbau des Kalenders die gewählte Ansicht wieder anwenden
+new MutationObserver(applyCalendarView).observe(document.querySelector('.month-grid'), { childList: true });
+window.addEventListener('resize', applyCalendarView);
+applyCalendarView();

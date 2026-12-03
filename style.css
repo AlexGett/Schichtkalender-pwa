@@ -1266,3 +1266,52 @@ body.dark-mode #update-banner {
 .hide-ferien-dots .ferien-dot {
     display: none;
 }
+
+/* Umschalter Monat / Halbjahr / Jahr */
+.view-switch {
+    display: flex;
+    gap: 4px;
+    padding: 3px;
+    margin: 32px 0 25px;
+    background-color: #e4e4e4;
+    border-radius: 10px;
+}
+
+.view-switch button {
+    flex: 1;
+    padding: 8px 2px;
+    font-size: 0.85em;
+    font-family: inherit;
+    color: inherit;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+}
+
+.view-switch button.active {
+    background-color: #ffffff;
+    font-weight: bold;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .view-switch {
+    background-color: #1a1a1a;
+}
+
+body.dark-mode .view-switch button.active {
+    background-color: #3a3a3a;
+}
+
+/* Halbjahr und Jahr: weniger Rand, verkleinerte Monatskarten */
+body.view-compact {
+    padding: 8px;
+}
+
+.calendar-container.view-compact {
+    max-width: none;
+    padding: 12px;
+}
+
+.calendar-container.view-compact h2 {
+    margin-bottom: 20px;
+}
