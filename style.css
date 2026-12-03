@@ -1267,39 +1267,41 @@ body.dark-mode #update-banner {
     display: none;
 }
 
-/* Umschalter Monat / Halbjahr / Jahr */
+/* Umschalter Monat / Halbjahr / Jahr (bewusst dezent) */
 .view-switch {
     display: flex;
-    gap: 4px;
-    padding: 3px;
-    margin: 32px 0 25px;
-    background-color: #e4e4e4;
-    border-radius: 10px;
+    justify-content: center;
+    gap: 14px;
+    margin: 32px 0 20px;
 }
 
 .view-switch button {
-    flex: 1;
-    padding: 8px 2px;
-    font-size: 0.85em;
+    padding: 4px 2px;
+    font-size: 0.75em;
     font-family: inherit;
     color: inherit;
+    opacity: 0.5;
+    white-space: nowrap;
     background: transparent;
     border: none;
-    border-radius: 8px;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
 }
 
 .view-switch button.active {
-    background-color: #ffffff;
+    opacity: 0.9;
     font-weight: bold;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    border-bottom-color: currentColor;
 }
 
-body.dark-mode .view-switch {
-    background-color: #1a1a1a;
+/* KW-Leiste ohne laufenden Rand */
+.no-kw-animation .week-numbers-container::before {
+    animation: none;
+    background: #cfcfcf;
 }
 
-body.dark-mode .view-switch button.active {
-    background-color: #3a3a3a;
+body.dark-mode .no-kw-animation .week-numbers-container::before {
+    background: #4a4a4a;
 }
 
 /* Halbjahr und Jahr: weniger Rand, verkleinerte Monatskarten */

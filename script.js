@@ -739,6 +739,18 @@ if (savedAnimationState === 'true') {
     calendarContainer.classList.remove('no-animation');
 }
 
+const toggleKwAnimationCheckbox = document.getElementById('toggleKwAnimation');
+function applyKwAnimationState() {
+    const disabled = localStorage.getItem('kwAnimationDisabled') === 'true';
+    toggleKwAnimationCheckbox.checked = disabled;
+    calendarContainer.classList.toggle('no-kw-animation', disabled);
+}
+applyKwAnimationState();
+toggleKwAnimationCheckbox.addEventListener('change', () => {
+    localStorage.setItem('kwAnimationDisabled', toggleKwAnimationCheckbox.checked ? 'true' : 'false');
+    applyKwAnimationState();
+});
+
 const toggleFerienDotsCheckbox = document.getElementById('toggleFerienDots');
 function applyFerienDotsState() {
     const hidden = localStorage.getItem('ferienDotsHidden') === 'true';
@@ -1096,6 +1108,9 @@ function backupSettings() {
             key.startsWith('calendarNotes') ||
             key.startsWith('customShiftSystem') ||
             key.startsWith('animationsDisabled') ||
+            key.startsWith('ferienDotsHidden') ||
+            key.startsWith('kwAnimationDisabled') ||
+            key.startsWith('calendarView') ||
             key.startsWith('calendarBorderColor') ||
             key.startsWith('darkModeEnabled') ||
             key.startsWith('autoDarkModeEnabled') ||
@@ -1143,7 +1158,7 @@ function restoreSettings() {
 
                 // Lösche nur die relevanten alten Daten, nicht das gesamte localStorage
                 ['currentCalendarYear', 'calendarNotes', 'customShiftSystem', 
-                 'animationsDisabled', 'calendarBorderColor', 'darkModeEnabled', 'autoDarkModeEnabled', 'calendarVacations']
+                 'animationsDisabled', 'ferienDotsHidden', 'kwAnimationDisabled', 'calendarView', 'calendarBorderColor', 'darkModeEnabled', 'autoDarkModeEnabled', 'calendarVacations']
                  .forEach(key => localStorage.removeItem(key));
 
                 // Lade die neuen Daten
@@ -1162,6 +1177,7 @@ function restoreSettings() {
                 // Aktualisiere die UI-Elemente im Settings-Dialog sofort
                 document.getElementById('toggleAnimations').checked = (localStorage.getItem('animationsDisabled') === 'true');
                 applyFerienDotsState();
+                applyKwAnimationState();
                 document.getElementById('borderColorPicker').value = localStorage.getItem('calendarBorderColor') || '#0161FD';
                 document.getElementById('toggleDarkMode').checked = (localStorage.getItem('darkModeEnabled') === 'true');
                 document.getElementById('toggleAutoDarkMode').checked = (localStorage.getItem('autoDarkModeEnabled') === 'true');
