@@ -1275,7 +1275,7 @@ body.dark-mode #update-banner {
     display: flex;
     justify-content: center;
     gap: 14px;
-    margin: 32px 0 20px;
+    margin: 10px 0 14px;
 }
 
 .view-switch button {
@@ -1472,3 +1472,14 @@ body.dark-mode .greeting-open-btn {
 .calendar-container.view-compact .header-icons {
     margin: 0 4px 8px;
 }
+
+/* Kopfbereich enger zusammengeschoben */
+.header-icons { margin-bottom: 0; }
+.header-section { margin-bottom: 14px; }
+.header-section h1 { margin-top: 0; margin-bottom: 4px; }
+.calendar-container h2 { margin-top: 0; margin-bottom: 6px; }
+.calendar-container.view-compact h2 { margin-bottom: 6px; }
+@media (max-width: 800px) {
+    .header-icons { margin-bottom: 6px; }
+}
+.calendar-container.view-compact .header-icons { margin-bottom: 4px; }
