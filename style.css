@@ -1483,3 +1483,23 @@ body.dark-mode .greeting-open-btn {
     .header-icons { margin-bottom: 6px; }
 }
 .calendar-container.view-compact .header-icons { margin-bottom: 4px; }
+
+/* Alle "Öffnen"-Buttons im Info-Fenster gleich groß */
+#infoFilesList .info-file-button,
+.greeting-open-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 110px;
+    height: 40px;
+    padding: 0;
+    flex: 0 0 110px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1;
+    text-align: center;
+    cursor: pointer;
+}
+.greeting-entry-text { font-size: 1.05em; }
