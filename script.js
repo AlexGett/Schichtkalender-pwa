@@ -1380,6 +1380,11 @@ document.querySelector('.month-grid').addEventListener('click', (e) => {
 // Nach jedem Neuaufbau des Kalenders die gewählte Ansicht wieder anwenden
 new MutationObserver(applyCalendarView).observe(document.querySelector('.month-grid'), { childList: true });
 window.addEventListener('resize', applyCalendarView);
+// Einmalig: beim ersten Start nach diesem Update den Wisch-Modus automatisch einschalten
+if (localStorage.getItem('swipeDefaultApplied') !== 'true') {
+    localStorage.setItem('swipeModeEnabled', 'true');
+    localStorage.setItem('swipeDefaultApplied', 'true');
+}
 applySwipeModeState();
 
 
