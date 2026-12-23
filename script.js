@@ -1313,3 +1313,41 @@ document.querySelector('.month-grid').addEventListener('click', (e) => {
 new MutationObserver(applyCalendarView).observe(document.querySelector('.month-grid'), { childList: true });
 window.addEventListener('resize', applyCalendarView);
 applyCalendarView();
+
+
+// --- WEIHNACHTSGRUSS: einmaliges Pop-up beim Öffnen + dauerhafter Eintrag im Info-Fenster ---
+// Läuft automatisch ab: nach dem Enddatum erscheint nichts mehr.
+const GREETING_VISIBLE_UNTIL = new Date(2027, 0, 8); // sichtbar bis einschließlich 7.1.2027
+const GREETING_SEEN_KEY = 'greeting2026Seen';
+const greetingActive = new Date() < GREETING_VISIBLE_UNTIL;
+const greetingOverlay = document.getElementById('greetingDialogOverlay');
+const greetingDialog = document.getElementById('greetingDialog');
+const greetingHint = document.getElementById('greetingHint');
+
+function openGreeting() {
+    greetingDialog.classList.remove('zoomed');
+    greetingHint.textContent = 'Zum Vergrößern aufs Bild tippen';
+    greetingOverlay.classList.add('active');
+}
+
+function closeGreeting() {
+    greetingOverlay.classList.remove('active');
+    localStorage.setItem(GREETING_SEEN_KEY, 'true');
+}
+
+if (greetingActive) {
+    document.getElementById('greetingInfoEntry').hidden = false;
+    document.getElementById('openGreetingFromInfo').addEventListener('click', () => {
+        document.getElementById('shiftInfoDialogOverlay').classList.remove('active');
+        openGreeting();
+    });
+    document.getElementById('closeGreetingDialog').addEventListener('click', closeGreeting);
+    greetingOverlay.addEventListener('click', (e) => { if (e.target === greetingOverlay) closeGreeting(); });
+    document.getElementById('greetingImage').addEventListener('click', () => {
+        const zoomed = greetingDialog.classList.toggle('zoomed');
+        greetingHint.textContent = zoomed ? 'Zum Verkleinern nochmal tippen' : 'Zum Vergrößern aufs Bild tippen';
+    });
+    if (localStorage.getItem(GREETING_SEEN_KEY) !== 'true') {
+        setTimeout(openGreeting, 800);
+    }
+}

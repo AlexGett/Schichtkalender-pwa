@@ -21,7 +21,7 @@
             style="--fa-animation-delay: 0.20s;">📞</span>
         <span class="header-icon info-icon-position" id="openShiftInfoDialog" style="--fa-animation-delay: 0.60s;">ℹ️</span>
         <span id="todayButton" class="header-icon today-icon-position" style="--fa-animation-delay: 0.40s;">🗓️</span>
-        <img src="motherson-logo.PNG" alt="Motherson Logo" class="logo" id="openSettingsDialog">
+        <img src="alex-logo.png" alt="Alex Gettinger Logo" class="logo" id="openSettingsDialog">
 
         <div class="header-section">
             <h1 id="currentYearDisplay">2025</h1>
@@ -117,10 +117,25 @@
 
             <hr class="info-divider">
 
+            <div class="greeting-entry" id="greetingInfoEntry" hidden>
+                <span class="greeting-entry-text">Weihnachtsgruß</span>
+                <button type="button" class="greeting-open-btn" id="openGreetingFromInfo">Öffnen</button>
+            </div>
+
             <h3>Weitere Informationen</h3>
             <div id="infoFilesList" class="info-files-list">
                 <p class="loading-message">Lade Informationen...</p>
             </div>
+        </div>
+    </div>
+
+    <div class="dialog-overlay" id="greetingDialogOverlay">
+        <div class="dialog greeting-dialog" id="greetingDialog">
+            <button class="close-button" id="closeGreetingDialog">&times;</button>
+            <div class="greeting-scroll">
+                <img src="images/weihnachtsgruss.jpg" id="greetingImage" alt="Weihnachts- und Neujahrsgruß von Alex Gettinger in mehreren Sprachen">
+            </div>
+            <p class="greeting-hint" id="greetingHint">Zum Vergrößern aufs Bild tippen</p>
         </div>
     </div>
 

@@ -1344,3 +1344,72 @@ body.view-compact {
     top: 1px;
     right: 1px;
 }
+
+/* Weihnachtsgruß */
+.greeting-dialog {
+    width: min(92vw, 420px);
+    max-height: 92vh;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.greeting-scroll {
+    overflow: auto;
+    border-radius: 10px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.greeting-dialog img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.greeting-dialog.zoomed img {
+    width: 220%;
+    max-width: none;
+}
+
+.greeting-hint {
+    margin: 8px 0 0;
+    font-size: 0.8em;
+    text-align: center;
+    opacity: 0.6;
+}
+
+.greeting-dialog .close-button {
+    z-index: 2;
+}
+
+.greeting-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 14px 0 6px;
+}
+
+.greeting-entry[hidden] {
+    display: none;
+}
+
+.greeting-entry-text {
+    font-weight: bold;
+}
+
+.greeting-open-btn {
+    padding: 5px 12px;
+    font-family: inherit;
+    font-size: inherit;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+    white-space: nowrap;
+}
+
+body.dark-mode .greeting-open-btn {
+    background-color: #8ab4f8;
+    color: #121212;
+}
