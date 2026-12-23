@@ -1445,3 +1445,30 @@ body.dark-mode .greeting-open-btn {
     scroll-snap-align: center;
     scroll-snap-stop: always;
 }
+
+/* Symbole: gleichmäßig über die Breite der Jahreskarte verteilt */
+.header-icons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 420px;
+    margin: -22px auto 12px;
+}
+
+.header-icons .header-icon {
+    position: static;
+    margin: 0;
+    top: auto;
+    left: auto;
+}
+
+@media (max-width: 800px) {
+    .header-icons {
+        max-width: none;
+        margin: -22px -26px 12px;
+    }
+}
+
+.calendar-container.view-compact .header-icons {
+    margin: 0 4px 8px;
+}
