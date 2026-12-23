@@ -682,7 +682,14 @@ if (todayButton) {
         }
         const monthCards = document.querySelectorAll('.month-card');
         if (monthCards[todayMonth]) {
-            monthCards[todayMonth].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const swipeGrid = document.querySelector('.month-grid');
+            if (swipeGrid.classList.contains('swipe')) {
+                swipeIndex = todayMonth;
+                swipeYear = currentCalendarYear;
+                scrollGridToCard(swipeGrid, monthCards[todayMonth], true);
+            } else {
+                monthCards[todayMonth].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
         }
     });
 }
@@ -1110,6 +1117,7 @@ function backupSettings() {
             key.startsWith('animationsDisabled') ||
             key.startsWith('ferienDotsHidden') ||
             key.startsWith('kwAnimationDisabled') ||
+            key.startsWith('swipeModeEnabled') ||
             key.startsWith('calendarView') ||
             key.startsWith('calendarBorderColor') ||
             key.startsWith('darkModeEnabled') ||
@@ -1158,7 +1166,7 @@ function restoreSettings() {
 
                 // Lösche nur die relevanten alten Daten, nicht das gesamte localStorage
                 ['currentCalendarYear', 'calendarNotes', 'customShiftSystem', 
-                 'animationsDisabled', 'ferienDotsHidden', 'kwAnimationDisabled', 'calendarView', 'calendarBorderColor', 'darkModeEnabled', 'autoDarkModeEnabled', 'calendarVacations']
+                 'animationsDisabled', 'ferienDotsHidden', 'kwAnimationDisabled', 'swipeModeEnabled', 'calendarView', 'calendarBorderColor', 'darkModeEnabled', 'autoDarkModeEnabled', 'calendarVacations']
                  .forEach(key => localStorage.removeItem(key));
 
                 // Lade die neuen Daten
@@ -1178,6 +1186,7 @@ function restoreSettings() {
                 document.getElementById('toggleAnimations').checked = (localStorage.getItem('animationsDisabled') === 'true');
                 applyFerienDotsState();
                 applyKwAnimationState();
+                if (typeof applySwipeModeState === "function") applySwipeModeState();
                 document.getElementById('borderColorPicker').value = localStorage.getItem('calendarBorderColor') || '#0161FD';
                 document.getElementById('toggleDarkMode').checked = (localStorage.getItem('darkModeEnabled') === 'true');
                 document.getElementById('toggleAutoDarkMode').checked = (localStorage.getItem('autoDarkModeEnabled') === 'true');
@@ -1265,10 +1274,14 @@ function applyCalendarView() {
     document.body.classList.toggle('view-compact', compact);
     document.querySelectorAll('#viewSwitch button').forEach(b => b.classList.toggle('active', b.dataset.view === calendarView));
 
+    const swipe = !compact && localStorage.getItem('swipeModeEnabled') === 'true';
+    grid.classList.toggle('swipe', swipe);
+
     if (!compact) {
         grid.style.gridTemplateColumns = '';
         grid.style.gap = '';
         cards.forEach(c => { c.style.zoom = ''; c.style.display = ''; });
+        if (swipe) restoreSwipePosition(grid, cards);
         return;
     }
 
@@ -1286,6 +1299,59 @@ function applyCalendarView() {
         card.style.zoom = zoom;
     });
 }
+
+// --- SEITLICH WISCHEN ---
+let swipeIndex = null;      // zuletzt angezeigter Monat im Wisch-Modus
+let swipeYear = null;       // Jahr, zu dem swipeIndex gehört
+
+function scrollGridToCard(grid, card, smooth) {
+    const left = card.offsetLeft - (grid.clientWidth - card.offsetWidth) / 2;
+    grid.scrollTo({ left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' });
+}
+
+function restoreSwipePosition(grid, cards) {
+    if (!cards.length) return;
+    const now = new Date();
+    if (swipeIndex === null || swipeYear !== currentCalendarYear) {
+        swipeYear = currentCalendarYear;
+        swipeIndex = currentCalendarYear === now.getFullYear() ? now.getMonth() : 0;
+    }
+    const card = cards[Math.min(swipeIndex, cards.length - 1)];
+    // Snap kurz ausschalten, damit die Startposition exakt gesetzt wird
+    grid.style.scrollSnapType = 'none';
+    scrollGridToCard(grid, card, false);
+    requestAnimationFrame(() => { grid.style.scrollSnapType = ''; });
+}
+
+(function trackSwipePosition() {
+    const grid = document.querySelector('.month-grid');
+    let timer = null;
+    grid.addEventListener('scroll', () => {
+        if (!grid.classList.contains('swipe')) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            const mid = grid.scrollLeft + grid.clientWidth / 2;
+            let best = 0, bestDist = Infinity;
+            grid.querySelectorAll('.month-card').forEach((c, i) => {
+                const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+                if (d < bestDist) { bestDist = d; best = i; }
+            });
+            swipeIndex = best;
+            swipeYear = currentCalendarYear;
+        }, 120);
+    }, { passive: true });
+})();
+
+const toggleSwipeModeCheckbox = document.getElementById('toggleSwipeMode');
+function applySwipeModeState() {
+    toggleSwipeModeCheckbox.checked = localStorage.getItem('swipeModeEnabled') === 'true';
+    swipeIndex = null; // beim (De)Aktivieren wieder den aktuellen Monat zeigen
+    applyCalendarView();
+}
+toggleSwipeModeCheckbox.addEventListener('change', () => {
+    localStorage.setItem('swipeModeEnabled', toggleSwipeModeCheckbox.checked ? 'true' : 'false');
+    applySwipeModeState();
+});
 
 function setCalendarView(view) {
     calendarView = view;
@@ -1305,6 +1371,8 @@ document.querySelector('.month-grid').addEventListener('click', (e) => {
     if (!card) return;
     e.stopPropagation();
     const index = Array.from(document.querySelectorAll('.month-card')).indexOf(card);
+    swipeIndex = index;
+    swipeYear = currentCalendarYear;
     setCalendarView('month');
     document.querySelectorAll('.month-card')[index].scrollIntoView({ block: 'center' });
 }, true);
@@ -1312,7 +1380,7 @@ document.querySelector('.month-grid').addEventListener('click', (e) => {
 // Nach jedem Neuaufbau des Kalenders die gewählte Ansicht wieder anwenden
 new MutationObserver(applyCalendarView).observe(document.querySelector('.month-grid'), { childList: true });
 window.addEventListener('resize', applyCalendarView);
-applyCalendarView();
+applySwipeModeState();
 
 
 // --- WEIHNACHTSGRUSS: einmaliges Pop-up beim Öffnen + dauerhafter Eintrag im Info-Fenster ---
@@ -1351,3 +1419,9 @@ if (greetingActive) {
         setTimeout(openGreeting, 800);
     }
 }
+
+
+// Einstellungen auch über das Zahnrad öffnen
+document.getElementById('openSettingsButton').addEventListener('click', () => {
+    document.getElementById('settingsDialogOverlay').classList.add('active');
+});

@@ -102,14 +102,16 @@ h2 {
     left: 10px;
 }
 
-.info-icon-position {
-    top: 175px;
-    left: 10px;
+.today-icon-position {
+    left: 76px;
 }
 
-.today-icon-position {
-    top: 105px;
-    left: 10px;
+.info-icon-position {
+    left: 142px;
+}
+
+.settings-icon-position {
+    left: 208px;
 }
 
 /* NEUE CSS-Regeln für die Beat-Animation des Emojis */
@@ -469,12 +471,13 @@ h2 {
         left: 12px;
     }
     .today-icon-position {
-        left:12px;
-		top: 60px;
+        left: 70px;
     }
     .info-icon-position {
-        left: 12px;
-	    top: 130px;
+        left: 128px;
+    }
+    .settings-icon-position {
+        left: 186px;
     }
 }
 
@@ -1412,4 +1415,33 @@ body.view-compact {
 body.dark-mode .greeting-open-btn {
     background-color: #8ab4f8;
     color: #121212;
+}
+
+/* Seitlich wischen: Monatskarten nebeneinander, die nächste Karte schaut am Rand hervor */
+.month-grid.swipe {
+    display: flex;
+    gap: 24px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    margin-left: -50vw;
+    padding: 0 max(12px, calc((100vw - var(--month-card-width)) / 2));
+    box-sizing: border-box;
+    scrollbar-width: none;
+}
+
+.month-grid.swipe::-webkit-scrollbar {
+    display: none;
+}
+
+.month-grid.swipe .month-card {
+    flex: 0 0 auto;
+    width: min(var(--month-card-width), calc(100vw - 24px));
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
 }
