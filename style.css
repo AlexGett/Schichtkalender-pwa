@@ -1503,3 +1503,9 @@ body.dark-mode .greeting-open-btn {
     cursor: pointer;
 }
 .greeting-entry-text { font-size: 1.05em; }
+
+/* Letzte Zeile in Listen: auch im Dark Mode keine Trennlinie */
+body.dark-mode .dialog li:last-child,
+body.dark-mode #infoFilesList li:last-child {
+    border-bottom: none;
+}
